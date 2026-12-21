@@ -1,0 +1,9 @@
+{
+  "middleDrag": true,
+  "dragDistance": 60,
+  "invertDrag": false,
+  "edgeScroll": true,
+  "invertScroll": false,
+  "buttons": {},
+  "exclude": []
+}
