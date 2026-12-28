@@ -1,28 +1,70 @@
-# claude-skills
+# Claude Code skills
 
-Eight [Claude Code](https://claude.com/claude-code) skills I built for my own Mac and use for real work. Each one pairs a short `SKILL.md` (when to act, what to ask, what never to do) with a script that does the deterministic part. Everything runs locally; the only network use is installing models and fetching YouTube captions.
+**Ten tools you can install one at a time.** Find out which skills use the most tokens, catch broken references before sharing a skill, or check a quote against your own notes.
 
-我给自己的 Mac 做的八个 Claude Code skill。每个都是「一份说明 + 一个脚本」：判断交给模型，确定的活交给脚本。
+[中文说明](README.zh-CN.md) · [Individual downloads](https://github.com/alexlin519/claude-skills/releases/latest) · [Tests](https://github.com/alexlin519/claude-skills/actions/workflows/test.yml) · [MIT](LICENSE)
 
-| Skill | What it does | 做什么 | Stack |
-|---|---|---|---|
-| [meeting-transcript](skills/meeting-transcript) | Recording → speaker-labelled transcript, with hallucination filtering, gap detection and a bilingual edition | 录音转带说话人的文字稿和双语版 | Python, mlx-whisper, sherpa-onnx |
-| [obsidian-vault-index](skills/obsidian-vault-index) | Semantic search over an Obsidian vault, filing suggestions, and a check that quoted sentences really exist | Obsidian 语义检索、归档建议、引文核验 | Python, sentence-transformers |
-| [mouse-spaces](skills/mouse-spaces) | Trackpad gestures for an ordinary mouse: switch Spaces, open Notification Center | 普通鼠标切桌面、弹通知中心 | Swift, CGEventTap, Accessibility API |
-| [podcast-transcriber](skills/podcast-transcriber) | Transcribes episodes downloaded in Apple Podcasts | 苹果播客转全文 | Python, whisper.cpp, SQLite |
-| [youtube-notes](skills/youtube-notes) | YouTube link → summary note with clickable timestamps | YouTube 转可跳转笔记 | Python, yt-dlp |
-| [session-handoff](skills/session-handoff) | Wraps up a long Claude Code session, or recovers what was said in an old one without resuming it | 会话收尾、接旧对话 | Python |
-| [mac-cleanup](skills/mac-cleanup) | Read-only disk scan first; only what you pick goes to the Trash | 先量后删，一律进废纸篓 | Bash |
-| [sleep-timer](skills/sleep-timer) | Sleeps the Mac after N minutes and checks the system log to confirm it did | 定时睡眠并核实 | Bash, pmset |
+## Try the token report without sharing a chat
 
-## Install
+[Download skill-usage.zip](https://github.com/alexlin519/claude-skills/releases/latest/download/skill-usage.zip), unzip it, then run this from the folder containing `skill-usage/`. The example reads only seven synthetic log entries and needs Python 3.9+.
 
-```bash
-git clone https://github.com/alexlin519/claude-skills.git
-mkdir -p ~/.claude/skills
-cp -R claude-skills/skills/<name> ~/.claude/skills/
+```sh
+python3 skill-usage/usage.py --demo
 ```
 
-Then ask Claude Code in plain words, or type `/<name>`. Extra dependencies are listed in each `SKILL.md`. Skill instructions are written in Chinese with English triggers; Claude follows them in either language.
+```text
+4 requests · 3,260 tokens including caches
+Skill / turn            Calls      Input      Write       Read     Output
+/review                     2        320      1,000      1,000        380
+(subagent)                  1        300          0          0         50
+/plan-sprint                1        120          0          0         90
+Files: 1 · Duplicate IDs: 1 · Skipped: 0 · Unreadable files: 0
+```
 
-macOS only, except `obsidian-vault-index`, `youtube-notes` and `session-handoff`, which are plain Python. `meeting-transcript` needs Apple Silicon.
+Two entries describe the same response. The tool keeps the latest counters, separates subagents and resets the skill label at the next user text turn. Attribution is approximate. Cache and output tokens have different costs.
+
+## Pick a skill
+
+| Instructions | What you get | Requirements | Get |
+|---|---|---|---|
+| [skill-usage](skills/skill-usage/SKILL.md) | Find the turns driving token use and separate cache reads from writes | Python 3.9+ | [ZIP](https://github.com/alexlin519/claude-skills/releases/latest/download/skill-usage.zip) |
+| [skill-check](skills/skill-check/SKILL.md) | Catch missing resources, private home paths and mismatched names before sharing | Python 3.9+ | [ZIP](https://github.com/alexlin519/claude-skills/releases/latest/download/skill-check.zip) |
+| [session-handoff](skills/session-handoff/SKILL.md) | Find one old conversation and recover the last decisions from local logs | Python, Claude Code logs | [ZIP](https://github.com/alexlin519/claude-skills/releases/latest/download/session-handoff.zip) |
+| [obsidian-vault-index](skills/obsidian-vault-index/SKILL.md) | Find related notes and check that a quote actually appears in another file | Python, optional embeddings | [ZIP](https://github.com/alexlin519/claude-skills/releases/latest/download/obsidian-vault-index.zip) |
+| [meeting-transcript](skills/meeting-transcript/SKILL.md) | Turn a recording into speaker-labelled notes and flag gaps for review | Apple Silicon, MLX, sherpa-onnx | [ZIP](https://github.com/alexlin519/claude-skills/releases/latest/download/meeting-transcript.zip) |
+| [podcast-transcriber](skills/podcast-transcriber/SKILL.md) | Transcribe episodes already downloaded in Apple Podcasts | macOS, whisper.cpp | [ZIP](https://github.com/alexlin519/claude-skills/releases/latest/download/podcast-transcriber.zip) |
+| [youtube-notes](skills/youtube-notes/SKILL.md) | Turn available captions into notes with clickable timestamps | Python, YouTube access | [ZIP](https://github.com/alexlin519/claude-skills/releases/latest/download/youtube-notes.zip) |
+| [mouse-spaces](skills/mouse-spaces/SKILL.md) | Switch desktops with the middle button of a regular mouse | macOS, Swift, Accessibility | [ZIP](https://github.com/alexlin519/claude-skills/releases/latest/download/mouse-spaces.zip) |
+| [mac-cleanup](skills/mac-cleanup/SKILL.md) | Measure disk use before moving selected items to the Trash | macOS, Bash | [ZIP](https://github.com/alexlin519/claude-skills/releases/latest/download/mac-cleanup.zip) |
+| [sleep-timer](skills/sleep-timer/SKILL.md) | Schedule sleep and look for confirmation in the system log | macOS, pmset | [ZIP](https://github.com/alexlin519/claude-skills/releases/latest/download/sleep-timer.zip) |
+
+**Switching from Claude Code to Codex?** [Agent Handoff](https://github.com/alexlin519/agent-handoff) shares an explicit, versioned note across tools. The session-handoff skill above reads Claude Code's existing local logs.
+
+## Install just one
+
+Inspect the linked instructions and source, then move the extracted skill folder under `~/.claude/skills/`. Keep any existing folder of the same name. Or use the installer from a clone.
+
+```sh
+git clone https://github.com/alexlin519/claude-skills.git
+cd claude-skills
+python3 kit.py list
+python3 kit.py install skill-usage
+```
+
+The installer copies only listed files, refuses to overwrite a skill and never installs dependencies. Review the individual setup steps, then start Claude Code and type `/skill-usage`. Try “Show my token usage for the past seven days. Keep prompts out of the report.”
+
+For the same report without Claude Code, run `python3 skills/skill-usage/usage.py --root "$HOME/.claude/projects" --days 7` from the clone.
+
+## What leaves the machine?
+
+- The two diagnostic scripts use only the Python standard library and make no network requests. Skill names and file paths can still be sensitive. Running a script through an AI client can send its output to that client's model.
+- Transcription and embeddings may download models. YouTube notes requests public metadata and captions. Model weights and third-party tools come separately under their own terms.
+- Invoke `/mouse-spaces`, `/mac-cleanup` and `/sleep-timer` explicitly. Review permissions and intended changes first. Mouse Spaces can set up a login agent, cleanup can move files to Trash and the sleep timer can interrupt work.
+
+## How the tools are built
+
+I use a short skill to describe the decisions, then put repeatable checks in code. For example, a model can suggest a related note, but [the quote checker](skills/obsidian-vault-index/vault_index.py) requires the actual words to occur in a different file.
+
+Run `python3 -m unittest discover -s tests -v`, `python3 skills/skill-check/check.py skills` and `python3 kit.py pack dist` to test and build a fresh set of ZIPs. The tests use synthetic inputs. Hardware permissions, third-party models and online caption availability require separate checks.
+
+[Report an issue](https://github.com/alexlin519/claude-skills/issues) with the skill name, OS, command and a small synthetic example. Keep logs, recordings and vault contents private.

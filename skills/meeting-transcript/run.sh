@@ -10,28 +10,29 @@
 #   FIXES=fixes.tsv         误听词典
 #   OVERRIDES=overrides.tsv 逐句修正
 set -e
+umask 077
+[ -n "$1" ] && [ -f "$1" ] || { echo "Expected an audio file" >&2; exit 2; }
 S="$(cd "$(dirname "$0")" && pwd)"
 SRC="$1"; RLANG="${2:-en}"; SPK="${3:-2}"
 BASE="$(basename "$SRC")"; NAME="${BASE%.*}"
-DIR="${TMPDIR:-/tmp}/meeting-$NAME"
+DIR="$(mktemp -d "${TMPDIR:-/tmp}/meeting.XXXXXXXX")"
+echo "Work folder: $DIR"
 OUT="$(dirname "$SRC")"
 
-echo "▸ 转写（45 分钟录音约 6 分钟）"
+echo "▸ 转写"
 python3 "$S/transcribe.py" "$SRC" "$DIR" --lang="$RLANG" ${GLOSSARY:+--prompt-file="$GLOSSARY"}
 
-echo "▸ 声纹分离（约 10 分钟）"
+echo "▸ 声纹分离"
 python3 "$S/diarize.py" "$DIR" --speakers="$SPK"
 
 echo "▸ 出底稿"
 python3 "$S/polish.py" "$DIR" --title="$NAME" --map=S0=A,S1=S --source="$BASE" \
     ${FIXES:+--fixes="$FIXES"} ${OVERRIDES:+--overrides="$OVERRIDES"}
 
-# 只交付「英文原版」。原始版和清理版留在工作目录备查，不往 Downloads 拷。
-# 双语版没法脚本生成——中文要逐段翻，见 SKILL.md。
-sed -e '1s/— 通读版/— 英文原版/' \
-    -e 's/带时间戳的两份在同目录。/中文对照见同目录的「双语」那份。/' \
-    "$DIR/readthrough.md" > "$OUT/$NAME · 转写 (英文原版).md"
-
-echo "✓ 英文原版已落在 $OUT"
-echo "  还差双语版：拿这份英文，每段后面加〔中〕中文（见 SKILL.md）"
-echo "  工作目录 $DIR（原始/清理在这儿备查；改订正就编辑 overrides.tsv 再重跑 polish.py）"
+# Keep earlier transcripts intact and point back to the exact working files.
+DEST="$OUT/$NAME.transcript.md"
+( set -C; cat "$DIR/readthrough.md" > "$DEST" ) || {
+  echo "Could not create $DEST. Draft preserved at $DIR/readthrough.md" >&2
+  exit 1
+}
+echo "Transcript: $DEST"

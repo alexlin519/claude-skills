@@ -22,6 +22,8 @@
 # ─────────────────────────────────────────────────────────────────────────────
 TARGET="${1:?用法: night_sleep.sh <target_epoch> [看门狗分钟数]}"
 WATCH_MIN="${2:-45}"
+[[ "$TARGET" =~ ^[0-9]{1,11}$ && "$WATCH_MIN" =~ ^[1-9][0-9]{0,2}$ ]] || exit 2
+umask 077
 LOG="$HOME/.claude/night_sleep.log"
 CANCEL="$HOME/.claude/night_sleep.cancel"
 WAIT=150          # 每次 sleepnow 之后观察多久
@@ -44,7 +46,6 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
   SD=$(pmset -g | awk '/SleepDisabled/{print $2}')
   log "SleepDisabled=$SD $( [ "$SD" = "1" ] && echo '⚠️ 这是硬拦，pmset sleepnow 多半穿不过去；等它变 0（保持唤醒类工具松手）才睡得着' )"
   pmset -g assertions 2>&1 | grep -E "PreventUserIdleSystemSleep|UserIsActive" | grep "pid " >> "$LOG"
-  pkill -u "$(id -u)" -x caffeinate 2>/dev/null
   t0=$(date +%s)
   pmset sleepnow >> "$LOG" 2>&1
   sleep "$WAIT"

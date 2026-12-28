@@ -1,0 +1,7 @@
+{"type":"user","message":{"content":"<command-name>/review</command-name>"}}
+{"type":"assistant","timestamp":"2026-01-01T10:00:00Z","message":{"id":"sample-1","usage":{"input_tokens":240,"cache_creation_input_tokens":1000,"output_tokens":20}}}
+{"type":"assistant","timestamp":"2026-01-01T10:00:01Z","message":{"id":"sample-1","usage":{"input_tokens":240,"cache_creation_input_tokens":1000,"output_tokens":120}}}
+{"type":"assistant","timestamp":"2026-01-01T10:00:03Z","message":{"id":"sample-2","usage":{"input_tokens":80,"cache_read_input_tokens":1000,"output_tokens":260}}}
+{"type":"user","message":{"content":"Plan the next sprint."}}
+{"type":"assistant","timestamp":"2026-01-01T10:05:02Z","message":{"id":"sample-3","content":[{"type":"tool_use","name":"Skill","input":{"skill":"plan-sprint"}}],"usage":{"input_tokens":120,"output_tokens":90}}}
+{"type":"assistant","timestamp":"2026-01-01T10:05:11Z","isSidechain":true,"message":{"id":"sample-4","usage":{"input_tokens":300,"output_tokens":50}}}

@@ -1,6 +1,7 @@
 ---
 name: sleep-timer
 description: Put this Mac to sleep after N minutes/hours and verify it really slept. 定时让 Mac 睡眠，并查系统日志确认真的睡了。触发 / triggers："X 小时后睡眠" "X 分钟后睡" "定时睡眠" "sleep in 2 hours" "sleep-timer"，以及取消、改时间、问能不能睡着。
+disable-model-invocation: true
 ---
 
 # sleep-timer ｜ 定时让 Mac 自己睡
@@ -28,7 +29,7 @@ pgrep -fl night_sleep.sh
 | 1 | 不能保证。这是系统级硬开关，改它要 sudo，通常是某个保持唤醒的工具设的。告诉用户先把那个工具关掉 |
 
 - 已经挂着一个定时，先取消旧的再排新的。
-- 脚本到点会结束当前用户的 `caffeinate`。有长任务靠它撑着的话，先跟用户说。
+- 保留已有的 `caffeinate` 进程。若有长任务依赖持续唤醒，提醒用户确认休眠时间。
 
 ## 为什么不用 `pmset schedule sleep`
 
@@ -37,8 +38,7 @@ pgrep -fl night_sleep.sh
 ## 取消、改时间
 
 ```bash
-touch ~/.claude/night_sleep.cancel   # 到点那一刻检查；脚本启动时会清掉旧的取消文件
-pkill -f night_sleep.sh              # 立刻撤掉
+touch ~/.claude/night_sleep.cancel   # 下一次尝试前检查。要改时间，先确认并停止原任务的具体 PID。
 ```
 
 改时间 = 撤掉旧的，重新排一个。

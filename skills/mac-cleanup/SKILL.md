@@ -1,6 +1,7 @@
 ---
 name: mac-cleanup
 description: Find what is eating disk space on a Mac (read-only scan first), then move only what the user picks to the Trash. 电脑清理：先只读量一遍出总表，再逐项问，一律进废纸篓。触发 / triggers："电脑清理" "磁盘满了" "空间不够" "什么占了这么多地方" "free up disk space"。
+disable-model-invocation: true
 ---
 
 # mac-cleanup ｜ 电脑清理

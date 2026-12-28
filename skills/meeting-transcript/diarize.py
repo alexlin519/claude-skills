@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """说话人分离 —— sherpa-onnx（pyannote segmentation 3.0 + NeMo TitaNet 声纹）。
 
-纯 CPU、纯本地、**不需要 HuggingFace token**：模型是 pyannote 官方权重的 ONNX 导出版，
-托管在 sherpa-onnx 的 GitHub release 上，没有 gated 授权那一层。
-（pyannote.audio 的 pip 版要 HF token + 网页上逐个同意模型条款，走这条路是为了绕开它。）
+纯 CPU、本地推理。模型单独下载，使用前请核对上游各自的许可条件。
 
 用法:
   python3 diarize.py <out_dir> [--speakers=2] [--threshold=0.5] [--no-norm]

@@ -1,6 +1,7 @@
 ---
 name: mouse-spaces
 description: Switch macOS Spaces and open Notification Center with an ordinary mouse (hold middle button and flick, scroll at the top edge, or a side button). 用普通鼠标切 macOS 桌面、弹通知中心。触发 / triggers："鼠标切桌面" "中键不灵" "方向反了" "太灵敏" "侧键弹通知中心" "mouse-spaces"，或要调手感、换键、卸载。
+disable-model-invocation: true
 ---
 
 # mouse-spaces ｜ 触控板手势的鼠标版

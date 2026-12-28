@@ -1,3 +1,7 @@
 __pycache__/
 .DS_Store
 skills/mouse-spaces/bin/
+.claude/
+.env*
+dist/
+.venv/

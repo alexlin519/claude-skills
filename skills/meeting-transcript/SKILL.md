@@ -26,11 +26,13 @@ bash ~/.claude/skills/meeting-transcript/run.sh "<录音>" en 2     # 语言、�
 
 | 脚本 | 做什么 |
 |---|---|
-| `transcribe.py` | whisper 转全程，标出幻听和「该有话却没转出来」的空洞；可断点续跑 |
+| `transcribe.py` | whisper 转全程，标出疑似幻听和转写空洞。每次启动流水线都新建工作目录 |
 | `diarize.py` | 声纹分离；归一化后一边倒就自动换原音再跑 |
 | `polish.py` | 贴说话人、套误听词典、合并连续发言 |
 
 可选环境变量：`GLOSSARY`（给 whisper 的人名术语）、`FIXES`（误听词典，格式见 `examples/fixes.tsv`）、`OVERRIDES`（逐句修正）。
+
+脚本在音频旁写入 `<文件名>.transcript.md`。同名成品已存在时保留旧稿。工作目录里有音频和底稿，分享之前先核对内容和权限。
 
 ## 2. 通读一遍（脚本替不了）
 
