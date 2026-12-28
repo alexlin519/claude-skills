@@ -16,6 +16,8 @@ python3 skill-usage/usage.py --demo
 
 ## 按需选择
 
+克隆仓库后，运行 `python3 tour.py` 就能在本机体验[七个模拟示例](GUIDE.md)。其中包括检查 AI 编造的引文、找出断链、纠正转写术语。无需联网或上传个人资料。
+
 | 使用说明 | 用途 | 依赖 | 下载 |
 |---|---|---|---|
 | [skill-usage](skills/skill-usage/SKILL.md) | 统计每个技能的输入、输出、缓存和子任务 | Python 3.9+ | [ZIP](https://github.com/alexlin519/claude-skills/releases/latest/download/skill-usage.zip) |

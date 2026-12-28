@@ -1,5 +1,8 @@
 name: Test
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -20,6 +23,7 @@ jobs:
         shell: bash
         run: |
           python -m unittest discover -s tests -v
+          python -IB tour.py
           python -m compileall -q skills
           for file in skills/*/*.sh; do bash -n "$file"; done
           python skills/skill-check/check.py skills

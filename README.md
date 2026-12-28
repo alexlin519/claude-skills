@@ -2,7 +2,7 @@
 
 **Ten tools you can install one at a time.** Find out which skills use the most tokens, catch broken references before sharing a skill, or check a quote against your own notes.
 
-[中文说明](README.zh-CN.md) · [Individual downloads](https://github.com/alexlin519/claude-skills/releases/latest) · [Tests](https://github.com/alexlin519/claude-skills/actions/workflows/test.yml) · [MIT](LICENSE)
+[Seven offline examples and English guide](GUIDE.md) · [中文说明](README.zh-CN.md) · [Individual downloads](https://github.com/alexlin519/claude-skills/releases/latest) · [Tests](https://github.com/alexlin519/claude-skills/actions/workflows/test.yml) · [MIT](LICENSE)
 
 ## Try the token report without sharing a chat
 
@@ -24,6 +24,8 @@ Files: 1 · Duplicate IDs: 1 · Skipped: 0 · Unreadable files: 0
 Two entries describe the same response. The tool keeps the latest counters, separates subagents and resets the skill label at the next user text turn. Attribution is approximate. Cache and output tokens have different costs.
 
 ## Pick a skill
+
+[Try seven examples at once](GUIDE.md) with `python3 tour.py` from a clone. Each uses small synthetic inputs, including a made-up quote and a missing file. The guide includes a prompt for every skill.
 
 | Instructions | What you get | Requirements | Get |
 |---|---|---|---|
